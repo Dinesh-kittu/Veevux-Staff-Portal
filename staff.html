@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a3bb5"><link rel="apple-touch-icon" href="icon-180.png"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css"><title>VEEVUX Staff</title></head><body class="appbody">
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('menu-open')" aria-label="Menu">☰</button><span class="lg"><img src="logo.svg" alt="VEEVUX"></span><div class="top-actions"><input id="staffSearch" class="top-search" placeholder="⌕  Search tasks..." oninput="filterStaffTasks(this.value)" onkeydown="if(event.key==='Enter')runStaffSearch(this.value)"><button class="search-go" onclick="runStaffSearch(document.getElementById('staffSearch').value)" aria-label="Search">⌕</button><button class="iconbtn notification-bell" onclick="toggleNotifications('staff')" aria-label="Notifications">🔔<sup id="notificationBadge" hidden>0</sup></button><button class="profile-chip" onclick="openMe()" aria-label="My profile"><span class="avatar-mini" id="profileInitial">S</span><span id="who"></span></button></div></header><div id="notificationPanel" class="notification-panel" hidden></div>
+<div class="scrim" onclick="document.body.classList.remove('menu-open')"></div><div class="staff-shell"><aside class="side staff-side" id="staffNav"><button onclick="tab('today')" class="on"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg></i>Dashboard</button><button onclick="tab('proj')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 3h8a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></i>Projects</button><button onclick="tab('taskboard')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 7v9M12 7v5M16 7v7"/></svg></i>Task Board</button><button onclick="tab('mytasks')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 12l3 3 5-6"/></svg></i>My Tasks</button><button onclick="tab('team')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 5a3.5 3.5 0 010 6.5M18 14.5a6 6 0 013.5 5.5"/></svg></i>Team</button><button onclick="tab('leave')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i>Leave</button><button onclick="tab('ot')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>OT</button><button onclick="tab('eod')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2zM14 3v5h5M8 13h8M8 17h5"/></svg></i>EOD</button><button onclick="tab('chat')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 01-12 7.6L3 21l1.9-5.700A8.5 8.5 0 1121 11.500z"/></svg></i>Messages<sup id="cbadge" hidden></sup></button><button onclick="tab('notes')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v3a1 1 0 001 1h3l8 5V5l-8 5H4a1 1 0 00-1 1zM19 9a5 5 0 010 7"/></svg></i>Updates</button><button onclick="tab('profile')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></i>Profile</button><button onclick="logout()"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H6a2 2 0 00-2 2v12a2 2 0 002 2h3M15 8l4 4-4 4M19 12H9"/></svg></i>Logout</button></aside><main class="app">
+<section class="pane" id="today">
+ <div class="stats"><div class="st"><small>⏱ Worked</small><b id="sw">--</b></div><div class="st"><small>☕ Break</small><b id="sb">--</b></div><div class="st"><small>🍽 Lunch</small><b id="sl">--</b></div></div>
+ <div class="panel"><p id="stat" class="statline"></p><button class="btn big" id="main"></button>
+  <div class="inline2"><button class="btn ghost" id="alt" hidden></button><button class="btn ghost" id="endb">Day End</button></div><p class="err" id="err"></p></div>
+ <div class="panel"><h3>Today</h3><div id="log"></div></div>
+ <div class="panel"><h3>📅 My Calendar</h3><div class="calhead"><button class="btn sm ghost" onclick="calGo(-1)">◀</button><select id="cmo" onchange="loadCal()"></select><select id="cyr" onchange="loadCal()"></select><button class="btn sm ghost" onclick="calGo(1)">▶</button></div>
+ <div class="cal"><b>S</b><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><b>S</b></div><div class="cal" id="cal"></div>
+ <div class="legend"><span><i class="g"></i>Worked</span><span><i class="r"></i>Leave / Absent</span><span><i class="b"></i>Sunday (holiday)</span></div><p class="mut" id="cc"></p></div>
+</section>
+<section class="pane" id="leave" hidden>
+ <div class="stats"><div class="st"><small>📅 Year left</small><b id="bl">--</b></div><div class="st"><small>This month</small><b id="bm">--</b></div><div class="st"><small>⏳ Permission</small><b id="bp">--</b></div></div>
+ <div class="panel"><h3>Apply Leave</h3><select id="lt"><option value="paid">Paid Leave (1 per month)</option><option value="urgent">Urgent Leave</option><option value="extra">Extra Leave</option><option value="sick">Sick Leave</option></select>
+  <input type="date" id="lf">
+  <textarea id="lm" rows="3" placeholder="Reason"></textarea><button class="btn" onclick="leave()">Apply Leave</button><div class="scroll" id="ll"></div></div>
+ <div class="panel"><h3>1-Hour Permission (1 per month)</h3><div class="inline"><input type="date" id="pd"><input type="time" id="ps"><input type="time" id="pe"></div><br>
+  <input id="pr" placeholder="Reason"><button class="btn" onclick="perm()">Apply Permission</button><div class="scroll" id="pml"></div></div>
+</section>
+<section class="pane" id="eod" hidden><div class="panel"><h3>📨 End of Day Report</h3><input id="es" placeholder="Subject"><textarea id="eb" rows="5" placeholder="What did you do today?"></textarea>
+ <input type="file" id="ef"><button class="btn" onclick="sendEod()">Send to Admin</button><p class="err" id="eerr"></p></div>
+ <div class="panel"><h3>My reports</h3><div class="scroll" id="el"></div></div></section>
+<section class="pane" id="ot" hidden><div class="panel"><h3>OT (you can change anytime)</h3>
+ <div class="inline"><input type="date" id="od"><input type="time" id="os"><input type="time" id="oe"></div><br><button class="btn" onclick="addOT()">Add OT</button><div class="scroll" id="ol"></div></div></section>
+<section class="pane" id="proj" hidden><div class="panel"><h3>My Projects (max 10)</h3><div id="pl"></div><button class="btn ghost" onclick="addP()">+ Add project</button></div></section>
+<section class="pane" id="notes" hidden><div class="panel"><h3>📢 Updates</h3><div id="nl"></div></div></section>
+<section class="pane" id="profile" hidden>
+<div class="panel"><h3>👤 My Profile</h3><p class="mut">Only you and admin can see this. Whatever you save goes to admin.</p>
+ <div class="pgrid"><label class="fl">Full name<input id="pf_name"></label><label class="fl">Date of birth<input type="date" id="pf_dob"></label>
+ <label class="fl">Mobile<input id="pf_mobile" inputmode="tel"></label><label class="fl">Personal email<input id="pf_email" type="email"></label>
+ <label class="fl">Gender<select id="pf_gender"><option value="">-</option><option>Male</option><option>Female</option><option>Other</option></select></label><label class="fl">Blood group<input id="pf_blood"></label></div>
+ <label class="fl">Address<textarea id="pf_address" rows="3"></textarea></label></div>
+<div class="panel"><h3>🎓 Education</h3><div class="pgrid"><label class="fl">College / University<input id="pf_college"></label><label class="fl">Degree (B.Sc, B.E, MBA ...)<input id="pf_degree"></label><label class="fl">Pass-out year<input id="pf_passout" inputmode="numeric" maxlength="4"></label></div></div>
+<div class="panel"><h3>🪪 ID and Bank</h3><div class="pgrid"><label class="fl">Aadhaar number<input id="pf_aadhaar" inputmode="numeric" maxlength="14"></label><label class="fl">PAN number<input id="pf_pan" maxlength="10"></label>
+ <label class="fl">Bank name<input id="pf_bankName"></label><label class="fl">Account number<input id="pf_account" inputmode="numeric"></label><label class="fl">IFSC code<input id="pf_ifsc"></label></div></div>
+<div class="panel"><h3>👨‍👩‍👧 Family</h3><div id="fam"></div><button class="btn ghost" onclick="addFam({})">+ Add family member</button>
+ <h3 style="margin-top:18px">Emergency contact</h3><div class="pgrid"><label class="fl">Name<input id="pf_emName"></label><label class="fl">Relation<input id="pf_emRelation"></label><label class="fl">Phone<input id="pf_emPhone" inputmode="tel"></label></div></div>
+<div class="panel"><h3>📎 Photo and Documents</h3><p class="mut">PDF, JPG or PNG, max 10 MB each.</p>
+ <label class="fl">Profile photo<input type="file" id="pf_photo" accept="image/*"></label><div class="mut" id="pd_photo"></div>
+ <label class="fl">Degree certificate (latest)<input type="file" id="pf_degree_doc" accept="image/*,application/pdf"></label><div class="mut" id="pd_degree_doc"></div>
+ <label class="fl">Aadhaar card copy<input type="file" id="pf_aadhaar_doc" accept="image/*,application/pdf"></label><div class="mut" id="pd_aadhaar_doc"></div>
+ <label class="fl">PAN card copy<input type="file" id="pf_pan_doc" accept="image/*,application/pdf"></label><div class="mut" id="pd_pan_doc"></div>
+ <label class="fl">Other documents<input type="file" id="pf_other_doc" accept="image/*,application/pdf"></label><div class="mut" id="pd_other_doc"></div>
+ <button class="btn" onclick="saveProfile()">Save profile</button></div></section>
+<section class="pane" id="chat" hidden><div class="panel" id="clw"><h3>💬 Messages</h3><div id="cts"></div></div>
+ <div class="panel" id="thw" hidden><div class="thhead"><button class="btn sm ghost" onclick="closeChat()">◀</button><b id="thn"></b></div><div class="msgs" id="msgs"></div>
+ <div class="send"><input id="mi" placeholder="Type a message…" onkeydown="if(event.key==='Enter')sendMsg()"><button class="btn sm" onclick="sendMsg()">Send</button></div></div></section>
+<section class="pane" id="todo" hidden><div class="panel"><h3>✅ My To-Do</h3><div class="inline"><input id="ti" placeholder="Add a task…" onkeydown="if(event.key==='Enter')addTodo()"><button class="btn sm" onclick="addTodo()">Add</button></div><div id="tl"></div></div></section>
+<section class="pane" id="taskboard" hidden><div class="page-title"><div><h2>Project Task Board</h2><p class="mut">See project progress and the work assigned across your team.</p></div></div><div id="staffBoard"></div></section>
+<section class="pane" id="mytasks" hidden><div class="page-title"><div><h2>My Tasks & Work Updates</h2><p class="mut">Update your task status and share completed work with Admin.</p></div></div><div id="myTaskList"></div></section>
+<section class="pane" id="team" hidden><div class="panel"><h3>Team Members</h3><div id="staffTeam"></div></div></section>
+</main></div>
+
+<script src="app.js"></script><script>
+guard('staff');who.textContent=sessionStorage.getItem('n')||'Staff';profileInitial.textContent=(who.textContent||'S')[0].toUpperCase();loadMe();
+let S;
+function tab(p){if(p!='chat')closeChat(true);document.body.classList.remove('menu-open');document.querySelectorAll('.pane').forEach(x=>x.hidden=x.id!=p);document.querySelectorAll('#staffNav button').forEach(b=>b.classList.toggle('on',b.getAttribute('onclick')==="tab('"+p+"')"));if(p=='taskboard'||p=='mytasks')loadStaffTaskViews();if(p=='team')loadStaffTeam();if(p=='notes')notesHTML().then(h=>nl.innerHTML=h);if(p=='profile')loadProfile();if(p=='chat')loadContacts();if(p=='todo')loadTodos();scrollTo(0,0)}
+async function act(a,k){err.textContent='';try{await api('/api/punch','POST',{action:a,kind:k});await tick();loadCal()}catch(e){err.textContent=e.message}}
+function renderToday(){const t=S.today.sum,on=!!t.in,ld=t.used.includes('lunch');
+ sw.textContent=on?fm(t.workMin):'--';sb.textContent=on?fm(t.break):'--';sl.textContent=on?fm(t.lunch):'--';
+ main.hidden=false;alt.hidden=true;endb.hidden=t.status=='none'||t.status=='ended';
+ if(S.holiday){stat.textContent='Holiday - no entry today';main.hidden=true;endb.hidden=true}
+ else if(t.status=='none'){stat.textContent='Not started yet';main.textContent='Morning Entry';main.onclick=()=>act('in')}
+ else if(t.status=='working'){stat.textContent='Working since '+ft(t.in)+(t.breaks?'  ·  '+t.breaks+' break'+(t.breaks>1?'s':''):'');main.textContent='☕ Take a Break';main.onclick=()=>act('start','break');
+  if(!ld){alt.hidden=false;alt.textContent='🍽 Lunch';alt.onclick=()=>act('start','lunch')}}
+ else if(t.status=='break'){const L=t.cur=='lunch'?'Lunch':'Break';stat.textContent=L+' since '+ft(t.curAt);main.textContent="✔ I'm back (close "+L+")";main.onclick=()=>act('back');
+  if(t.cur=='break'&&!ld){alt.hidden=false;alt.textContent='🍽 Start Lunch';alt.onclick=()=>act('start','lunch')}}
+ else{stat.textContent='Day ended at '+ft(t.out)+(t.auto?' (auto-closed)':'')+' ✔';main.hidden=true}
+ endb.onclick=()=>confirm(ld?'End your day now?':'You have not taken lunch today. End your day anyway?')&&act('end');
+ let k='';log.innerHTML=S.today.punches.map(p=>{let l;if(p.action=='in')l='Morning Entry';else if(p.action=='start'){k=p.kind=='lunch'?'Lunch':'Break';l=k+' Out'}else if(p.action=='back')l=k+' In';else l='Day End';
+  return '<div class="lrow"><span>'+l+'</span><b>'+ft(p.ts)+'</b></div>'}).join('')||'<p class="mut">No entries yet</p>';
+ cbadge.hidden=!S.unread;cbadge.textContent=S.unread}
+function renderLists(){
+ renderMore();
+ ol.innerHTML=S.ot.length?'<table><tr><th>Date</th><th>Start</th><th>End</th><th></th></tr>'+S.ot.map(o=>'<tr><td>'+o.date+'</td><td>'+o.start+'</td><td>'+o.end+'</td><td><button class="btn sm red" onclick="delOT(\''+o.id+'\')">✕</button></td></tr>').join('')+'</table>':'';
+ pl.innerHTML=S.projects.map(pRow).join('')}
+const pRow=p=>'<div class="prow" data-id="'+(p.id||'')+'"><input placeholder="Project name" value="'+esc(p.name)+'"><select>'+['Not Started','In Progress','On Hold','Completed'].map(s=>'<option '+(p.status==s?'selected':'')+'>'+s+'</option>').join('')+'</select><textarea rows="2" placeholder="Report: what you did so far">'+esc(p.report)+'</textarea><button class="btn sm" onclick="saveP(this)">Save</button></div>';
+const addP=()=>{if(pl.children.length>=10)return alert('Max 10');pl.insertAdjacentHTML('beforeend',pRow({}))};
+async function saveP(b){const r=b.parentElement,[n,s,rep]=r.querySelectorAll('input,select,textarea');try{await api('/api/projects','POST',{pid:r.dataset.id,name:n.value,status:s.value,report:rep.value});await load();alert('Saved')}catch(e){alert(e.message)}}
+const LT={paid:'Paid',urgent:'Urgent',extra:'Extra',sick:'Sick'};
+const TD=new Date().toLocaleDateString('en-CA'),rng=l=>l.from==l.to?l.from:l.from+' → '+l.to;
+function renderMore(){const b=S.bal;bl.textContent=b.left+' / '+b.yearly;bm.textContent=b.monthNormal+' / '+b.monthLimit;bp.textContent=b.permUsed+' / '+b.permLimit;
+ ll.innerHTML=S.leaves.length?'<table><tr><th>Dates</th><th>Days</th><th>Type</th><th>Reason</th><th></th></tr>'+S.leaves.slice().reverse().map(l=>'<tr><td>'+rng(l)+'</td><td>'+l.days+'</td><td>'+(LT[l.type]||l.type)+'</td><td>'+esc(l.reason)+'</td><td>'+(l.from>=TD?'<button class="btn sm red" onclick="delL(\''+l.id+'\')">✕</button>':'')+'</td></tr>').join('')+'</table>':'';
+ pml.innerHTML=S.perms.length?'<table><tr><th>Date</th><th>Time</th><th>Reason</th><th></th></tr>'+S.perms.slice().reverse().map(p=>'<tr><td>'+p.date+'</td><td>'+p.start+'–'+p.end+'</td><td>'+esc(p.reason)+'</td><td>'+(p.date>=TD?'<button class="btn sm red" onclick="delPm(\''+p.id+'\')">✕</button>':'')+'</td></tr>').join('')+'</table>':'';
+ el.innerHTML=S.eod.length?'<table><tr><th>Date</th><th>Subject</th><th></th></tr>'+S.eod.map(x=>'<tr><td>'+x.date+'</td><td>'+esc(x.subject)+'</td><td>'+(x.hasFile?'<a href="/api/eod/'+x.id+'/file?t='+T()+'">📎</a>':'')+'</td></tr>').join('')+'</table>':'<p class="mut">No reports yet</p>'}
+async function leave(){try{await api('/api/leave','POST',{type:lt.value,from:lf.value,reason:lm.value});lm.value='';await load();alert('Leave applied')}catch(e){alert(e.message)}}
+async function delL(i){if(confirm('Cancel this leave?')){await api('/api/leave/'+i,'DELETE');load()}}
+async function perm(){try{await api('/api/perm','POST',{date:pd.value,start:ps.value,end:pe.value,reason:pr.value});pr.value='';await load();alert('Permission applied')}catch(e){alert(e.message)}}
+async function delPm(i){if(confirm('Cancel this permission?')){await api('/api/perm/'+i,'DELETE');load()}}
+async function sendEod(){eerr.textContent='';const f=new FormData();f.append('subject',es.value);f.append('body',eb.value);if(ef.files[0])f.append('file',ef.files[0]);
+ try{await api('/api/eod','POST',f,true);es.value=eb.value=ef.value='';await load();alert('Report sent to admin')}catch(e){eerr.textContent=e.message}}
+async function addOT(){try{await api('/api/ot','POST',{date:od.value,start:os.value,end:oe.value});load()}catch(e){alert(e.message)}}
+async function delOT(i){await api('/api/ot/'+i,'DELETE');load()}
+// ---- calendar ----
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function initCal(){const[y,m]=TD.split('-');cmo.innerHTML=MN.map((n,i)=>'<option value="'+String(i+1).padStart(2,'0')+'">'+n+'</option>').join('');
+ cyr.innerHTML=Array.from({length:101},(_,i)=>'<option>'+(2025+i)+'</option>').join('');cmo.value=m;cyr.value=y}
+function calGo(n){let m=+cmo.value+n,y=+cyr.value;if(m<1){m=12;y--}if(m>12){m=1;y++}if(y<2025||y>2125)return;cmo.value=String(m).padStart(2,'0');cyr.value=y;loadCal()}
+async function loadCal(){const c=await api('/api/calendar?month='+cyr.value+'-'+cmo.value);
+ cal.innerHTML='<span></span>'.repeat(c.first)+c.days.map(x=>'<div class="d '+x.s+(x.d==TD?' today':'')+'">'+(+x.d.slice(8))+(x.s=='holiday'?'<small>Off</small>':'')+'</div>').join('');
+ cc.textContent='Worked '+c.counts.present+' days  ·  Leave '+c.counts.leave+'  ·  Absent '+c.counts.absent+'  ·  Holidays '+c.counts.holiday}
+// ---- profile ----
+let PF={};const PFIELDS=['name','dob','gender','blood','mobile','email','address','college','degree','passout','aadhaar','pan','bankName','account','ifsc','emName','emRelation','emPhone'],PSLOTS=['photo','degree_doc','aadhaar_doc','pan_doc','other_doc'];
+const famRow=f=>'<div class="frow"><input placeholder="Name" value="'+esc(f.name)+'"><input placeholder="Relation" value="'+esc(f.relation)+'"><input placeholder="Phone" value="'+esc(f.phone)+'"><input placeholder="What they do" value="'+esc(f.work)+'"><button class="btn sm red" onclick="this.parentElement.remove()">✕</button></div>';
+const addFam=f=>fam.insertAdjacentHTML('beforeend',famRow(f));
+async function loadProfile(){PF=await api('/api/profile');PFIELDS.forEach(k=>document.getElementById('pf_'+k).value=PF[k]||'');
+ fam.innerHTML='';(PF.family&&PF.family.length?PF.family:[{}]).forEach(addFam);
+ PSLOTS.forEach(s=>{const d=(PF.docs||{})[s];document.getElementById('pd_'+s).innerHTML=d?'✔ <a href="/api/profile/doc/'+encodeURIComponent(PF.loginEmail)+'/'+s+'?t='+T()+'" target="_blank">'+esc(d.original)+'</a>':''})}
+async function saveProfile(){const d={};PFIELDS.forEach(k=>d[k]=document.getElementById('pf_'+k).value);
+ d.family=[...fam.children].map(r=>{const i=r.querySelectorAll('input');return{name:i[0].value,relation:i[1].value,phone:i[2].value,work:i[3].value}});
+ const f=new FormData();f.append('data',JSON.stringify(d));PSLOTS.forEach(s=>{const i=document.getElementById('pf_'+s);if(i.files[0])f.append(s,i.files[0])});
+ try{await api('/api/profile','POST',f,true);await loadProfile();PSLOTS.forEach(s=>document.getElementById('pf_'+s).value='');alert('Profile saved - admin can see it')}catch(e){alert(e.message)}}
+// ---- messages ----
+let CW=null,CTM=null;
+cts.onclick=e=>{const c=e.target.closest('.ct');if(c)openChat(c.dataset.e,c.dataset.n)};
+async function loadContacts(){const c=await api('/api/chat/contacts');
+ cts.innerHTML=c.map(x=>'<div class="ct" data-e="'+esc(x.email)+'" data-n="'+esc(x.name)+'"><span class="av">'+esc((x.name||'?')[0])+'</span><div style="flex:1"><b>'+esc(x.name)+'</b><br><small>'+(x.last?esc(x.last.text):'Say hello')+'</small></div>'+(x.unread?'<span class="badge">'+x.unread+'</span>':'')+'</div>').join('')||'<p class="mut">No other staff yet</p>'}
+function openChat(e,n){CW=e;thn.textContent=n;clw.hidden=true;thw.hidden=false;loadThread(true);clearInterval(CTM);CTM=setInterval(loadThread,5000)}
+function closeChat(quiet){clearInterval(CTM);CW=null;if(!quiet){thw.hidden=true;clw.hidden=false;loadContacts()}else{thw.hidden=true;clw.hidden=false}}
+async function loadThread(first){if(!CW)return;const m=await api('/api/chat/'+encodeURIComponent(CW));const near=first||msgs.scrollHeight-msgs.scrollTop-msgs.clientHeight<80;
+ msgs.innerHTML=m.map(x=>'<div class="bub'+(x.mine?' me':'')+'">'+esc(x.text)+'<small>'+ft(x.ts)+'</small></div>').join('')||'<p class="mut">No messages yet. Say hello 👋</p>';if(near)msgs.scrollTop=msgs.scrollHeight}
+async function sendMsg(){const t=mi.value.trim();if(!t||!CW)return;mi.value='';try{await api('/api/chat/'+encodeURIComponent(CW),'POST',{text:t});loadThread(true)}catch(e){alert(e.message)}}
+// ---- to-do ----
+async function loadTodos(){const t=await api('/api/todos');tl.innerHTML=t.slice().sort((a,b)=>a.done-b.done).map(x=>'<div class="todo'+(x.done?' done':'')+'"><input type="checkbox" '+(x.done?'checked':'')+' onchange="togTodo(\''+x.id+'\',this.checked)"><span>'+esc(x.text)+'</span><button class="btn sm red" onclick="delTodo(\''+x.id+'\')">✕</button></div>').join('')||'<p class="mut">No tasks. Add one above.</p>'}
+async function addTodo(){const v=ti.value.trim();if(!v)return;ti.value='';await api('/api/todos','POST',{text:v});loadTodos()}
+async function togTodo(i,d){await api('/api/todos/'+i,'PUT',{done:d});loadTodos()}
+async function delTodo(i){await api('/api/todos/'+i,'DELETE');loadTodos()}
+async function loadStaffTaskViews(){const B=await api('/api/taskboard');const mine=B.tasks.filter(t=>t.assignee.email===sessionStorage.getItem('e')||t.assignee.email===sessionStorage.getItem('email'));
+ const tasks=B.tasks;
+ staffBoard.innerHTML='<div class="task-board">'+['To Do','In Progress','In Review','Completed'].map(st=>'<section class="task-column"><h3>'+st+' ('+B.tasks.filter(t=>t.status===st).length+')</h3>'+B.tasks.filter(t=>t.status===st).map(t=>'<article class="task-card" data-task-search="'+esc((t.title+' '+t.project).toLowerCase())+'"><b>'+esc(t.title)+'</b><small>'+esc(t.project)+'</small><div class="task-meta">Assigned: '+esc(t.assignee.name)+'</div><div class="progress"><i style="width:'+t.progress+'%"></i></div><small>'+t.progress+'% complete</small></article>').join('')+'</section>').join('')+'</div>';
+ myTaskList.innerHTML=tasks.map(t=>'<div class="panel task-detail" data-task-search="'+esc((t.title+' '+t.project).toLowerCase())+'"><h3>'+esc(t.title)+'</h3><p class="mut">'+esc(t.project)+' · Due '+esc(t.due||'—')+' · '+esc(t.priority)+' priority</p><label class="fl">Task status<select id="ts_'+t.id+'"><option '+(t.status==='To Do'?'selected':'')+'>To Do</option><option '+(t.status==='In Progress'?'selected':'')+'>In Progress</option><option '+(t.status==='In Review'?'selected':'')+'>In Review</option><option '+(t.status==='Completed'?'selected':'')+'>Completed</option></select></label><label class="fl">Progress: <span id="pv_'+t.id+'">'+t.progress+'</span>%<input type="range" min="0" max="100" value="'+t.progress+'" id="pr_'+t.id+'" oninput="document.getElementById(\'pv_'+t.id+'\').textContent=this.value"></label><label class="fl">Work update<textarea id="up_'+t.id+'" rows="3" placeholder="Describe what you completed, blockers, testing results..."></textarea></label><label class="fl">Attach screenshot / file<input type="file" id="att_'+t.id+'"></label><button class="btn" onclick="submitTaskUpdate(\''+t.id+'\')">Submit Update for Approval</button><button class="btn ghost" onclick="staffTaskChat(\''+t.id+'\')">Messages with Admin ('+t.comments+')</button><div class="mut">'+(t.updates||[]).map(u=>'<p><b>'+esc(u.name)+'</b>: '+esc(u.body)+'</p>').join('')+'</div></div>').join('')||'<div class="panel">No tasks assigned yet. Ask your Admin to assign a task.</div>';
+}
+async function submitTaskUpdate(id){try{await api('/api/taskboard/tasks/'+id,'PUT',{status:document.getElementById('ts_'+id).value,progress:Number(document.getElementById('pr_'+id).value),update:document.getElementById('up_'+id).value});const f=document.getElementById('att_'+id).files[0];if(f){const d=new FormData();d.append('file',f);await api('/api/taskboard/tasks/'+id+'/attachment','POST',d,true)}alert('Work update submitted to Admin');loadStaffTaskViews()}catch(e){alert(e.message)}}
+async function staffTaskChat(id){const list=await api('/api/taskboard/tasks/'+id+'/comments');const body=prompt('Task conversation:\n'+list.map(x=>x.name+': '+x.body).join('\n')+'\n\nMessage');if(body)try{await api('/api/taskboard/tasks/'+id+'/comments','POST',{body});loadStaffTaskViews()}catch(e){alert(e.message)}}
+async function loadStaffTeam(){const B=await api('/api/taskboard/team'),my=sessionStorage.getItem('n');
+ const card=(name,list,projects)=>'<div class="panel'+(list.some(m=>m.name===my)?' myteam':'')+'"><h3>'+esc(name)+'</h3><p class="mut">'+list.length+' member'+(list.length==1?'':'s')+' working</p><div class="team-grid">'+list.map(m=>'<div class="team-member"><span class="av">'+esc((m.name||'?')[0])+'</span><div><b>'+esc(m.name)+'</b><small>'+esc(m.email)+'</small></div></div>').join('')+'</div>'+(projects&&projects.length?'<p class="mut">Projects: '+esc(projects.join(', '))+'</p>':'')+'</div>';
+ staffTeam.innerHTML=B.teams.map(g=>card(g.name,g.members,g.projects)).join('')+(B.unassigned.length?card('Not in a team yet',B.unassigned):'')}
+function filterStaffTasks(q){document.querySelectorAll('.task-card,.task-detail').forEach(x=>x.hidden=!!q&&!x.dataset.taskSearch.includes(q.toLowerCase()))}
+async function runStaffSearch(q){const term=(q||'').trim();if(!term)return;document.getElementById('staffSearch').value=term;tab('mytasks');await loadStaffTaskViews();filterStaffTasks(term);if(!document.querySelector('.task-detail:not([hidden]),.task-card:not([hidden])'))alert('No matching tasks found');}
+initCal();
+async function tick(){S=await api('/api/state');renderToday()}
+async function load(){S=await api('/api/state');renderToday();renderLists();loadCal()}
+load();setInterval(tick,30000);document.addEventListener('visibilitychange',()=>!document.hidden&&tick());
+
+async function refreshNotificationBadge(){try{const d=await api('/api/notifications');const b=document.getElementById('notificationBadge');b.textContent=d.unread;b.hidden=!d.unread;}catch(e){}}
+async function toggleNotifications(role){const panel=document.getElementById('notificationPanel');if(!panel.hidden){panel.hidden=true;return;}try{const d=await api('/api/notifications');panel.innerHTML='<div class="notification-head"><b>Notifications</b><button class="btn sm ghost" onclick="markNotificationsRead()">Mark all read</button></div>'+(d.items.length?d.items.map(n=>'<div class="notification-item '+(n.read?'':'unread')+'"><b>'+esc(n.title)+'</b><div>'+esc(n.body)+'</div><small>'+ft(n.ts)+'</small></div>').join(''):'<p class="mut" style="padding:14px">No notifications yet</p>');panel.hidden=false;await refreshNotificationBadge();}catch(e){alert(e.message)}}
+async function markNotificationsRead(){await api('/api/notifications/read','PUT',{});await refreshNotificationBadge();const p=document.getElementById('notificationPanel');p.hidden=true;}
+refreshNotificationBadge();setInterval(refreshNotificationBadge,12000);
+</script></body></html>

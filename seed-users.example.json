@@ -1,0 +1,66 @@
+{
+  "admins": [
+    {
+      "name": "Admin One",
+      "email": "admin1@example.com",
+      "password": "ChangeMe-Admin-1"
+    },
+    {
+      "name": "Admin Two",
+      "email": "admin2@example.com",
+      "password": "ChangeMe-Admin-2"
+    }
+  ],
+  "staff": [
+    {
+      "name": "Staff 1",
+      "email": "staff1@example.com",
+      "password": "ChangeMe-Staff-1"
+    },
+    {
+      "name": "Staff 2",
+      "email": "staff2@example.com",
+      "password": "ChangeMe-Staff-2"
+    },
+    {
+      "name": "Staff 3",
+      "email": "staff3@example.com",
+      "password": "ChangeMe-Staff-3"
+    },
+    {
+      "name": "Staff 4",
+      "email": "staff4@example.com",
+      "password": "ChangeMe-Staff-4"
+    },
+    {
+      "name": "Staff 5",
+      "email": "staff5@example.com",
+      "password": "ChangeMe-Staff-5"
+    },
+    {
+      "name": "Staff 6",
+      "email": "staff6@example.com",
+      "password": "ChangeMe-Staff-6"
+    },
+    {
+      "name": "Staff 7",
+      "email": "staff7@example.com",
+      "password": "ChangeMe-Staff-7"
+    },
+    {
+      "name": "Staff 8",
+      "email": "staff8@example.com",
+      "password": "ChangeMe-Staff-8"
+    },
+    {
+      "name": "Staff 9",
+      "email": "staff9@example.com",
+      "password": "ChangeMe-Staff-9"
+    },
+    {
+      "name": "Staff 10",
+      "email": "staff10@example.com",
+      "password": "ChangeMe-Staff-10"
+    }
+  ]
+}

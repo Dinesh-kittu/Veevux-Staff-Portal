@@ -1,0 +1,136 @@
+{
+ "users": [
+  {
+   "email": "admin1@vux.in",
+   "name": "Admin One",
+   "role": "admin",
+   "created": "2026-12-28",
+   "hash": "$2a$10$zS6MBL8yks0htjEZXQNlwuCVWRQouz0r0zPcXafaa4zVNSWkfloE6"
+  },
+  {
+   "email": "admin2@vux.in",
+   "name": "Admin Two",
+   "role": "admin",
+   "created": "2026-12-28",
+   "hash": "$2a$10$tCuflgy2JagjwYlP96MHN.R6cZdZqc5IW6j3gyr2AVz8s5XrOZdba"
+  },
+  {
+   "email": "staff1@gmail.com",
+   "name": "Staff 1",
+   "role": "staff",
+   "created": "2026-12-28",
+   "hash": "$2a$10$65E/YQk5/O.2AZqSThn.o.ZzcK6bPOjZ62lvhw2ripmRSVP94OzAG"
+  },
+  {
+   "email": "staff2@gmail.com",
+   "name": "Staff 2",
+   "role": "staff",
+   "created": "2026-12-28",
+   "hash": "$2a$10$PZRzHaq5.3lul4.DMlP/mO.anlh4mEzTpZJQIpaM3pb0kXxbZyWTm"
+  },
+  {
+   "email": "staff3@gmail.com",
+   "name": "Staff 3",
+   "role": "staff",
+   "created": "2026-12-28",
+   "hash": "$2a$10$LOSooP57MbWhUKN87fJaju0aNbEF9rDpc3W7dvhby3OJ..Uv8q5z2"
+  },
+  {
+   "email": "staff4@gmail.com",
+   "name": "Staff 4",
+   "role": "staff",
+   "created": "2026-12-28",
+   "hash": "$2a$10$NBS6AX8uWUuc8e/lYdv23uZZGUYZAx1gdGGPjCJfcnRPIJ3BJEHqa"
+  },
+  {
+   "email": "staff5@gmail.com",
+   "name": "Staff 5",
+   "role": "staff",
+   "created": "2026-12-28",
+   "hash": "$2a$10$/f92.NFJR4CXgaFNML7ymeAfWfnC4KcLbLjAviXikwcPqhDVyZ.Sm"
+  },
+  {
+   "email": "staff6@gmail.com",
+   "name": "Staff 6",
+   "role": "staff",
+   "created": "2026-12-28",
+   "hash": "$2a$10$ZqaEa2tIfFbnskQURmNZJ.3SxlnlB8Q/igbpCrBaAm72EKMXFQo6q"
+  },
+  {
+   "email": "staff7@gmail.com",
+   "name": "Staff 7",
+   "role": "staff",
+   "created": "2026-12-28",
+   "hash": "$2a$10$UnPV219EB2.MifwDhdHC4.DK.V.UA2n5/Fr8J/c0b7Fi3Tu.Xzobq"
+  },
+  {
+   "email": "staff8@gmail.com",
+   "name": "Staff 8",
+   "role": "staff",
+   "created": "2026-12-28",
+   "hash": "$2a$10$tV/wXh6xZqlyIp5bNq6O9.rc1WKEa4PhAMP6LdrdUGvmnCE0ScehK"
+  },
+  {
+   "email": "staff9@gmail.com",
+   "name": "Staff 9",
+   "role": "staff",
+   "created": "2026-12-28",
+   "hash": "$2a$10$HoI1eqO47ztg2Hs8ti3wxeM6S37uPtBW6KA5N30klUKd60dCfwYH2"
+  },
+  {
+   "email": "staff10@gmail.com",
+   "name": "Staff 10",
+   "role": "staff",
+   "created": "2026-12-28",
+   "hash": "$2a$10$ipGcH8iNaDgZefvsixlSIuis77J4FbQjiBMUQ0oZrPrrzFX8KpvOC"
+  }
+ ],
+ "punches": [],
+ "leaves": [],
+ "perms": [],
+ "eod": [],
+ "finance": [],
+ "profiles": {},
+ "todos": [],
+ "messages": [],
+ "ot": [],
+ "projects": [],
+ "tasks": [],
+ "taskComments": [],
+ "notifications": [],
+ "notes": [],
+ "settings": {
+  "satOff": false,
+  "autoClose": "18:00",
+  "yearlyLeaves": 18,
+  "monthlyLeaves": 1,
+  "monthlyPerm": 1
+ },
+ "teams": [
+  {
+   "id": "team1",
+   "name": "Digital Marketing Executive",
+   "members": []
+  },
+  {
+   "id": "team2",
+   "name": "Business Development Executive",
+   "members": []
+  },
+  {
+   "id": "team3",
+   "name": "Customer Relationship Manager",
+   "members": []
+  },
+  {
+   "id": "team4",
+   "name": "Full Stack Developer",
+   "members": []
+  },
+  {
+   "id": "team5",
+   "name": "Designer & Video Editor",
+   "members": []
+  }
+ ]
+}
